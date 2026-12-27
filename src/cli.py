@@ -76,4 +76,45 @@ def check_safety(root: Path) -> None:
                   print(branches.diff(root,name,input("Comparar con: ").strip()))
                   print(_("Listo."))
 
-                  
+                  def settings() -> None:
+                  data = config.load()
+                  print("Repositorios recientes:",*data.get("recent",[]),sep="\n ")
+                  print("Carpeta de respaldos:",data.get("backup_dir","predeterminada"))
+                  code = input(f"idioma/Language({','.join(LANGUAGES)}), Enter = sin cambios:").strip().lower()
+                if code in LANGUAGES:
+                data["lang"] = code 
+                set_language(code)
+                config.save(data)
+                folder = input("Nueva carpeta (Enter para no cambiar): ").strip()
+                if folder:
+                data["backup_dir"]=
+                str(Path(folder).expanduser().resolve())
+                config.save(data)
+
+                def run(command: str,argument: str | None = None) -> None:
+                here = Path.cwd()
+                if command == "doctor":
+                print(doctor.diagnose(here))
+                elif command = "explain":
+                print(assistant.explain(argument or input(_("Pega el error: "))))
+                elif command == "settings":
+                settings()
+                else:
+                root = get_status(here).root
+                config.renember(str(root))
+                if command == "status":
+                print(screens.status_report(get_status(root)))
+                elif command == "commit":
+                smart_commit(root)
+                elif command == "branches":
+                branch_menu(root)
+                elif command == "safety":
+                check_safety(root)
+                elif command == "analyze":
+                print(history.as_text(history.analyze(root)))
+                elif command == "history":
+                print(history.timeline(root))
+                ref = argument or input("Hash para ver detalle (Enter sale): ").strip()
+                if ref: print(history.show(root,ref))
+                elif command == "backup":
+                print("Creado:",backup.create)
