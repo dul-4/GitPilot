@@ -117,4 +117,57 @@ def check_safety(root: Path) -> None:
                 ref = argument or input("Hash para ver detalle (Enter sale): ").strip()
                 if ref: print(history.show(root,ref))
                 elif command == "backup":
-                print("Creado:",backup.create)
+                print("Creado:",backup.create(root,backup_folder(root)))
+
+                print(backup.listing(backup_folder(root)))
+                elif command == "report":
+                defaut = Path.home()/ f"{root.name}-informe.txt"
+                answer = argument or input(f"Archivo.txt o .json [{defaut}]:").strip()
+                print("Creado:",history.report(root,Path(answer) if answer else defaut))
+                elif command == "workflow":
+                print(screens.status_report(get_status(root)))
+                check_safety(root)
+                smart_commit(root)
+
+                def interactive_menu() -> int:
+                while True:
+                try:
+                status = get_status(Path.cwd())
+                except NotADirectoryError:
+                status = None
+                print(screens.menu(status))
+                choice = input(_("Elige una opción: ")).strip()
+                if choice == "0":
+                return 0
+                try:
+                if choice.isdecimal() and 1 <= int(choice) <= len(COMAMANDS):
+                run(COMAMANDS[int(choice) - 1])
+                else:
+                print(_("Opción no válida."))
+                except GitPilotError as error:
+                print("Error:",*map(screens.clean,str(error).splitlines()),sep="\n")
+                input(_("Pulsa Enter para continuar..."))
+
+
+                def main(argv: list[str] |None = None) -> int:
+                for stream in (sys.stdout, sys.stderr):
+                if hasattr(stream, "reconfigure"):
+
+                stream.reconfigure(encoding="utf-8", errors="replace")
+                parser = argparse.ArgumentParser(prog="gitpilot",description="Your Git Workflow Assistant")
+                parser.add_argument("--version",action="version", version=f"gitpilot"{__version__})
+                parser.add_argument("command", nargs="?", choices=COMAMANDS)
+                parser.add_argument("argument", nargs="?", help="error", "error, hash o archivo de informe")
+                args = parser.parse_args(argv)
+                set_language(config.load().get("lang","es"))
+                try:
+                if args.command:
+                run(args.command, args.argument)
+                return 0
+                return interactive_menu()
+                except GitPilotError as error:
+                print("Error:", *map(screens.clean,str(error).splitlines()), sep="\n", file=sys.stderr)
+                return 1
+                except (KeyboardInterrupt, EOFError):
+                print("\nCancelado.")
+                return 130
