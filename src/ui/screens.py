@@ -32,4 +32,28 @@ def _row(text: str = "", center: bool = False) -> str:
 
 def menu(status: RepoStatus | None) -> str:
     line = "=" * WIDTH
-    rows = [f]
+    rows = [f"╔{line}╗", _row("G I T P I L O T", True), 
+            _row("Your Git Workflow Assistant", True), _row(), f"╠{line}╣", _row()]
+rows += [_row(f"{n:>2}. {item}") for n, item in enumerate(MENU, 1)]
+rows += [_row(" 0. " + _("Salir")), _row(), f"╠{line}╣"]
+if status:
+    rows += [_row(f"{_('Repositorio')}: {clean(status.name)}"),
+             _row(f"{_('Rama')}: {clean(status.branch)}"),
+             _row(f"{_('Archivos con cambios')}: {len(status.changes)}")]
+else:
+    rows.append(_row(_("Sin repositorio en esta carpeta")))
+return "\n".join(rows + [f"╚{line}╝"])
+
+
+def status_report(status: RepoStatus) -> str:
+    branch = status.branch
+    if branch == "(detached)":
+        branch = "(HEAD separado)"
+    lines = [f"{_('Repositorio')}: {clean(status.name)}",
+             f"{_('Rama')}: {clean(branch)}"]
+    if not status.changes:
+        lines.append(_("Sin cambios pendientes."))
+    else:
+        lines.append(f"{_('Archivos con cambios')}: {len(status.changes)}")
+        lines += [f" {_(LABELS[c.kind]):<24} {clean(c.path)}" for c in status.changes]
+    return "\n".join(lines)
