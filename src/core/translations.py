@@ -11,5 +11,15 @@ T = {
     "modificado": "midified|modificado|modifié|geändert|modificato|変更|已修改|수정됨|изменён|değişti|معدّل",
     "nuevo (preparado)": "new (staged)|novo (preparado)|nouveau (indexé)|neu (vorgemerkt)|nuovo (in stage)|新規(ステージ済)|新增(已暂存)|신규(스테이징됨)|новый (в индексе)|yeni (hazır)|جديد (مجهّز)",
     "eliminado": "deleted|excluído|supprimé|gelöscht|eliminato|削除|已删除|삭제됨|удалён|silindi|محذوف",
-    "renombrado": "rename"
+    "renombrado": "renamed|renomeado|renommé|umbenannt|rinominato|名前変更|已重命名|이름 변경|переименован|yeniden adlanırıldı|أعيدت تسميته",
+    "nuevo (sin seguimiento)": "untracked|não rastreado|non suivi|unversioniert|non tracciato|未追跡|未跟踪|추적 안 됨|неотслеживаемый|izlenmiyor|غير متتبع",
+    "conflicto": "conflict|conflito|conflit|Konflikt|conflitto|競合|冲突|충돌|конфликт|çakışma|تعارض",
+    "No hay cambios.": "No changes.|Sem alterações.|Aucun changement.|Keine Änderungen.|Nessuna modifica.|変更はありません。|没有更改。|변경 없음.|Нет изменений.|Değişiklik yok.|لا توجد تغييرات.",
+    "Números separados por coma, * para todos (Enter cancela): ": "Numbers separated by commas, * for all (Enter cancels): |Números searados por vírgula, * para todos (Enter cancela): |Numéros séparés par des virgules, * pour tout (Entrée annule): |Nummern mit Komma, * für alle (Enter brincht ab): |Numeri separati da virgole, * per tutti (Invio annulla): |番号をカンマ区切り、*で全部(Enterで中止): |输入编号(逗号分隔),*全选(回车取消): |번호를 쉼표로, *는 전체(Enter 취소): |Номера через запятую, * — все (Enter — отмена): |Numaralar virgülle, * tümü (Enter iptal): |الأرقام مفصولة بفواصل، * للكل (Enter للإلغاء):",
+    "Mensaje del commit: ": "Commit message: |Mensagem do commit: |Message du commit: |Commit-Nachricht: |Messaggio del commit |コミットメッセージ: |提交信息: |커밋 메시지: |Сообщение коммита: |Commit mesajı: |رسالة الالتزام: ",
+    "¿Confirmar commit?": "Confirm commit?|Confirmar commit?|Confirmer le commit ?|Commit bestätigen?|Confermare il commit?|コミットメッセージ: |提交信息: |커밋 메시지: |Сообщение коммита: |Commit mesajı: |رسالة الالتزام: ",
+"¿Confirmar commit?": "Confirm commit?|Confirmar commit?|Confirmer le commit ?|Commit bestätigen?|Confermare il commit?|コミットしますか?|确认提交?|커밋할까요?|Выполнить коммит?|Commit onaylansın mı?|تأكيد الالتزام؟",
+"¿Continuar aun así?": "Continue anyway?|Continuar mesmo assim?|Continuer quand même ?|Trotzdem fortfahren?|Continuare comunque?|このまま続けますか?|仍要继续?|그래도 계속할까요?|Всё равно продолжить?|Yine de devam?|المتابعة رغم ذلك؟",
+"Listo.": "Done.|Pronto.|Terminé.|Fertig.|Fatto.|完了。|完成。|완료.|Готово.|Tamam.|تم.",
+"Pega el error: ": "Paste the error: |Cole o erro: |Collez l'erreur : |Fehler einfügen: |Incolla l'errore: |エラーを貼り付け: |粘贴错误: |오류를 붙여넣기: |Вставьте ошибку: |Hatayı yapıştırın: |الصق الخطأ: ",
 }
